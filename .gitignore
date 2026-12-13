@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Android Studio / Gradle: file sinh ra khi mở và build project, không cần đưa lên git
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/

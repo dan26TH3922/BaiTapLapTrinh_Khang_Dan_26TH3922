@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    BÀI 1: THIẾT KẾ GIAO DIỆN ỨNG DỤNG TÍNH TỔNG 2 SỐ
+
+    Giao diện gồm 7 phần tử:
+      - TextView "a:"        + EditText edta   (ô nhập số a)
+      - TextView "b:"        + EditText edtb   (ô nhập số b)
+      - Button   btnCong                       (nút "Cộng")
+      - TextView "Kết quả:"  + TextView kq     (chỗ hiện kết quả)
+
+    Bố cục dùng ConstraintLayout: mỗi phần tử được "nẹp" (ràng buộc) vào
+    lề màn hình hoặc vào một phần tử khác, nhờ vậy luôn nằm đúng chỗ.
+    Ví dụ: app:layout_constraintTop_toBottomOf="@+id/edta"
+           nghĩa là "mép TRÊN của tôi bám vào mép DƯỚI của edta".
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".MainActivity">
+
+    <!-- fitsSystemWindows="true" ở trên: chừa chỗ cho thanh trạng thái (giờ, pin)
+         để giao diện không bị che trên các máy Android đời mới. -->
+
+
+    <!-- ==================== DÒNG 1: NHẬP SỐ a ==================== -->
+
+    <!-- Ô nhập số a
+         - layout_width="0dp": ô tự kéo dài từ ràng buộc bên trái đến ràng buộc bên phải
+         - inputType="number": khi bấm vào ô, điện thoại chỉ hiện bàn phím số -->
+    <EditText
+        android:id="@+id/edta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="100dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="50dp"
+        android:hint="Nhập số a"
+        android:inputType="number"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Nhãn "a:" nằm bên trái ô edta.
+         Baseline = đường chân chữ: nhãn và chữ trong ô nằm thẳng hàng với nhau. -->
+    <TextView
+        android:id="@+id/tvA"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="a:"
+        android:textSize="16sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/edta"
+        app:layout_constraintEnd_toStartOf="@+id/edta" />
+
+
+    <!-- ==================== DÒNG 2: NHẬP SỐ b ==================== -->
+
+    <!-- Ô nhập số b: nằm dưới ô edta 40dp, thẳng hàng trái/phải với ô edta -->
+    <EditText
+        android:id="@+id/edtb"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:hint="Nhập số b"
+        android:inputType="number"
+        app:layout_constraintEnd_toEndOf="@+id/edta"
+        app:layout_constraintStart_toStartOf="@+id/edta"
+        app:layout_constraintTop_toBottomOf="@+id/edta" />
+
+    <TextView
+        android:id="@+id/tvB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="b:"
+        android:textSize="16sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/edtb"
+        app:layout_constraintEnd_toStartOf="@+id/edtb" />
+
+
+    <!-- ==================== DÒNG 3: NÚT CỘNG ==================== -->
+
+    <!-- Nút bấm: bám cả lề trái và lề phải màn hình -> tự nằm chính giữa.
+         Ở Bài 1 nút này CHƯA làm gì khi bấm. Sang Bài 2 mới viết code xử lý. -->
+    <Button
+        android:id="@+id/btnCong"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:text="Cộng"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtb" />
+
+
+    <!-- ==================== DÒNG 4: KẾT QUẢ ==================== -->
+
+    <!-- TextView kq: lúc đầu để trống, khi bấm nút sẽ hiện tổng ở đây -->
+    <TextView
+        android:id="@+id/kq"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/edta"
+        app:layout_constraintStart_toStartOf="@+id/edta"
+        app:layout_constraintTop_toBottomOf="@+id/btnCong" />
+
+    <TextView
+        android:id="@+id/tvKetQua"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="Kết quả:"
+        android:textSize="16sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/kq"
+        app:layout_constraintEnd_toStartOf="@+id/kq" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

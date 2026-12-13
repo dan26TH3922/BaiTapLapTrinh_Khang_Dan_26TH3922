@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    BÀI 4: GIAO DIỆN MÁY TÍNH 4 PHÉP TOÁN VỚI LINEARLAYOUT LỒNG NHAU
+
+    Bài 4 chỉ thiết kế giao diện. Code xử lý 4 phép tính nằm ở Bài 5.
+
+    Cấu trúc lồng ghép (LinearLayout nằm bên trong LinearLayout):
+
+    LinearLayout DỌC (ngoài cùng)
+     ├── LinearLayout NGANG - Dòng 1: [Số thứ nhất] [ô edtSo1          ]
+     ├── LinearLayout NGANG - Dòng 2: [Số thứ hai ] [ô edtSo2          ]
+     ├── LinearLayout NGANG - Dòng 3: [ + ] [ - ] [ * ] [ / ]
+     └── LinearLayout NGANG - Dòng 4: [Kết quả    ] [ô edtKetQua (khóa)]
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!--
+        CHÚ Ý: fitsSystemWindows="true" (chừa chỗ cho thanh trạng thái) sẽ tự ghi đè
+        padding của LinearLayout ngoài cùng. Vì vậy ở đây KHÔNG dùng padding, mà cho
+        từng dòng bên trong một khoảng cách lề 16dp bằng layout_marginStart / layout_marginEnd.
+
+        MẸO CHIA ĐỀU CHIỀU NGANG: layout_width="0dp" + layout_weight="1"
+        "weight" = phần chia. Phần tử có weight sẽ chiếm hết chỗ trống còn lại.
+          - Dòng 1, 2, 4: chỉ ô nhập có weight -> ô nhập kéo dài hết phần còn lại.
+          - Dòng 3: 4 nút đều weight="1" -> chia đều, mỗi nút rộng bằng nhau.
+
+        MÀU CHỮ CỦA NHÃN: textColor="?attr/colorPrimary" là "màu chính" của giao diện app
+        (màu tím). Màu này tự sáng lên khi điện thoại bật chế độ tối, nên chữ luôn dễ đọc.
+        Nếu ghi cứng một mã màu như "#6200EE" thì ở chế độ tối chữ sẽ bị chìm vào nền đen.
+    -->
+
+
+    <!-- ==================== DÒNG 1: SỐ THỨ NHẤT ==================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Số thứ nhất"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="18sp" />
+
+        <!-- inputType="numberDecimal|numberSigned": cho nhập số thập phân (3.5) và số âm (-2).
+             hint: chữ mờ gợi ý, tự biến mất khi người dùng bắt đầu gõ. -->
+        <EditText
+            android:id="@+id/edtSo1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:hint="Mời nhập một con số ở đây"
+            android:inputType="numberDecimal|numberSigned"
+            android:maxLength="12" />
+    </LinearLayout>
+
+
+    <!-- ==================== DÒNG 2: SỐ THỨ HAI ==================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Số thứ hai"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/edtSo2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:hint="Mời nhập một con số ở đây"
+            android:inputType="numberDecimal|numberSigned"
+            android:maxLength="12" />
+    </LinearLayout>
+
+
+    <!-- ==================== DÒNG 3: 4 NÚT PHÉP TÍNH ==================== -->
+    <!-- Ở Bài 4 các nút CHƯA làm gì khi bấm. Sang Bài 5 mới viết code xử lý. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCong"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="+"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnTru"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="-"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnNhan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="*"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnChia"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="/"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+
+    <!-- ==================== DÒNG 4: KẾT QUẢ ==================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kết quả"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="18sp" />
+
+        <!-- enabled="false": khóa ô này lại, người dùng KHÔNG gõ vào được.
+             Chỉ có code Java mới ghi kết quả vào ô này. -->
+        <EditText
+            android:id="@+id/edtKetQua"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:enabled="false"
+            android:hint="Kết quả hiện ở đây"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+</LinearLayout>

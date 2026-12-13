@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    BÀI 2: LẬP TRÌNH XỬ LÝ PHÉP CỘNG
+
+    Giao diện GIỐNG HỆT Bài 1, chỉ thêm 3 dòng (tìm chữ "MỚI Ở BÀI 2"):
+      1, 2. android:maxLength="9" cho 2 ô nhập
+      3.    android:onClick="xulyCong" cho nút bấm
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".MainActivity">
+
+    <!-- ==================== DÒNG 1: NHẬP SỐ a ==================== -->
+
+    <!-- MỚI Ở BÀI 2: maxLength="9" -> chỉ cho nhập tối đa 9 chữ số.
+         Lý do: kiểu int trong Java chỉ chứa được số đến khoảng 2 tỷ.
+         Nhập số dài hơn thì Integer.parseInt() sẽ báo lỗi và app bị tắt. -->
+    <EditText
+        android:id="@+id/edta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="100dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="50dp"
+        android:hint="Nhập số a"
+        android:inputType="number"
+        android:maxLength="9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvA"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="a:"
+        android:textSize="16sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/edta"
+        app:layout_constraintEnd_toStartOf="@+id/edta" />
+
+
+    <!-- ==================== DÒNG 2: NHẬP SỐ b ==================== -->
+
+    <!-- MỚI Ở BÀI 2: maxLength="9" (lý do giống ô edta) -->
+    <EditText
+        android:id="@+id/edtb"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:hint="Nhập số b"
+        android:inputType="number"
+        android:maxLength="9"
+        app:layout_constraintEnd_toEndOf="@+id/edta"
+        app:layout_constraintStart_toStartOf="@+id/edta"
+        app:layout_constraintTop_toBottomOf="@+id/edta" />
+
+    <TextView
+        android:id="@+id/tvB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="b:"
+        android:textSize="16sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/edtb"
+        app:layout_constraintEnd_toStartOf="@+id/edtb" />
+
+
+    <!-- ==================== DÒNG 3: NÚT CỘNG ==================== -->
+
+    <!-- MỚI Ở BÀI 2: android:onClick="xulyCong"
+         Khi bấm nút, Android sẽ tìm và chạy hàm tên "xulyCong" trong MainActivity.java.
+         Tên ở đây và tên hàm trong Java phải GIỐNG HỆT nhau (kể cả chữ hoa/thường). -->
+    <Button
+        android:id="@+id/btnCong"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:onClick="xulyCong"
+        android:text="Cộng"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtb" />
+
+
+    <!-- ==================== DÒNG 4: KẾT QUẢ ==================== -->
+
+    <TextView
+        android:id="@+id/kq"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/edta"
+        app:layout_constraintStart_toStartOf="@+id/edta"
+        app:layout_constraintTop_toBottomOf="@+id/btnCong" />
+
+    <TextView
+        android:id="@+id/tvKetQua"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="Kết quả:"
+        android:textSize="16sp"
+        app:layout_constraintBaseline_toBaselineOf="@+id/kq"
+        app:layout_constraintEnd_toStartOf="@+id/kq" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

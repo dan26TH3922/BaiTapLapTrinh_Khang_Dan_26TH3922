@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    BÀI 3: XẾP NÚT BẤM THEO CHIỀU DỌC VỚI LINEARLAYOUT
+
+    LinearLayout xếp các phần tử con lần lượt theo MỘT hướng:
+      - orientation="vertical"   : xếp từ trên xuống dưới (bài này dùng)
+      - orientation="horizontal" : xếp từ trái sang phải
+    Khác với ConstraintLayout, ở đây KHÔNG cần nẹp (ràng buộc) từng phần tử.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!--
+        gravity: căn vị trí các phần tử CON bên trong LinearLayout này.
+          - center_horizontal : các nút nằm giữa theo chiều ngang, sát phía trên
+                                (giống trong video).
+          - center            : các nút nằm chính giữa màn hình (cả ngang lẫn dọc).
+                                Đề bài ghi "center", bạn có thể đổi thử để thấy khác biệt.
+
+        ID của nút KHÔNG được có dấu cách hay dấu tiếng Việt.
+        Vì vậy ID đặt là nut1, nut2, nut3 (theo đề). Chữ "Nút số 1" chỉ là chữ hiện trên nút.
+    -->
+
+    <!-- layout_marginTop="20dp": chừa 20dp khoảng trống phía TRÊN mỗi nút,
+         để các nút không dính sát vào nhau và vào thanh tiêu đề -->
+    <Button
+        android:id="@+id/nut1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Nút số 1"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/nut2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Nút số 2"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/nut3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Nút số 3"
+        android:textSize="20sp" />
+
+</LinearLayout>
